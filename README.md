@@ -25,7 +25,7 @@ Implemented end-to-end from SystemVerilog RTL to GDSII via **OpenROAD/ORFS** wit
 
 | Metric | 45 nm Base (`-DDISABLE_SAU`) | 45 nm `scalerv_v2` (SAU) | 7 nm Base (`-DDISABLE_SAU`) | 7 nm `scalerv_v2` (SAU) |
 | :--- | :---: | :---: | :---: | :---: |
-| **Active Area ($\mu\text{m}^2$)** | 286,093 | 334,189 (+16.8%) | 22,774 | 26,517 (+16.4%) |
+| **Active Area  | 286,093 | 334,189 (+16.8%) | 22,774 | 26,517 (+16.4%) |
 | **Gate Equivalents (kGE)** | 358.51 | 418.78 (+60.27) | 260.34 | 303.12 (+42.78) |
 | **Standard Cell Count** | 175,295 | 202,773 (+15.7%) | 204,353 | 235,789 (+15.4%) |
 | **Nominal Fmax (TT)** | 35.38 MHz | 34.70 MHz -1.92% | 59.77 MHz | **59.93 MHz (+0.27%)** |
