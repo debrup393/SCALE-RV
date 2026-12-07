@@ -97,3 +97,9 @@ cd SCALE-RV
 ## License
 
 Please refer to the repository license file or contact the corresponding author (`debrups393@gmail.com`) regarding academic and research use.
+
+## Authors & Contributors
+
+* **Debrup Sengupta** ([@debrup393](https://github.com/debrup393))
+* **Iswar Patra** ([@Ishwarpatra](https://github.com/Ishwarpatra))
+* **Shridipa Dhar** ([@Shridipa](https://github.com/Shridipa))
