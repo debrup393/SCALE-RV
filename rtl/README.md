@@ -32,4 +32,3 @@ make lint      # verilator --lint-only
 
 `tb_scalerv_core` loads `prog.hex` (instruction words), `data.hex` (initial data memory) and `expect.hex` (bytes expected in the output regions after the program halts). It compares those bytes and the retired-instruction count (`meta.hex`) with the Python simulator.
 
-**Not yet simulated:** no Verilog simulator was available where this RTL was written, so these testbenches have never been run. Run `make lint` and `make sim` first. The arithmetic algorithms were cross-checked bit-exactly in Python (see the top-level README).
