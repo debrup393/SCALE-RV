@@ -52,13 +52,13 @@ Verified via bit-exact Verilator 5.032 simulations (0 byte mismatches vs. golden
 
 Evaluated across `Qwen2.5-1.5B`, `Qwen3-1.7B-Base`, `SmolLM2-1.7B`, `Llama-3.2-1B`, `Gemma-3-1B`, and `OLMo-2-1B` on WikiText-2 (non-overlapping 2,048-token windows) and 0-shot `lm-evaluation-harness` benchmarks (PIQA, ARC-Easy, WinoGrande):
 
-| Policy (6-Model Mean) | W / A Bits | Weight BW vs. MXFP8 | WikiText-2 PPL ($\downarrow$) | PIQA | ARC-Easy | WinoGrande | 3-Task Avg. ($\uparrow$) | $\Delta$ BF16 |
+| Policy (6-Model Mean) | W / A Bits | Weight BW vs. MXFP8 | WikiText-2 PPL (downarrow) | PIQA | ARC-Easy | WinoGrande | 3-Task Avg. uparrow | Delta BF16 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | BF16 (Reference) | 16.00 / 16.00 | -- | 10.00 | 75.63 | 72.90 | 63.01 | 70.51 | -- |
-| Uniform MXFP8 | 8.25 / 8.25 | Baseline | 10.24 | 75.30 | 72.90 | 62.51 | 70.24 | $-0.27$ |
-| Uniform MXFP4 | 4.25 / 4.25 | -48.5% | 20.25 | 69.15 | 64.75 | 57.39 | 63.76 | $-6.75$ |
+| Uniform MXFP8 | 8.25 / 8.25 | Baseline | 10.24 | 75.30 | 72.90 | 62.51 | 70.24 | -0.27 |
+| Uniform MXFP4 | 4.25 / 4.25 | -48.5% | 20.25 | 69.15 | 64.75 | 57.39 | 63.76 | -6.75 |
 | Fair Baseline (Weight-Only $t=3.9$) | 4.27 / 4.25 | -48.3% | 16.75 | 70.29 | 66.13 | 57.66 | 64.69 | $-5.82$ |
-| **SCALE-RV (`full_lane`, $t=3.9$)** | **4.27 / 5.12** | -48.3% | **12.98** | **72.67** | **69.43** | **59.95** | **67.35** | -3.17 |
+| **SCALE-RV (`full_lane`, t=3.9)** | **4.27 / 5.12** | -48.3% | **12.98** | **72.67** | **69.43** | **59.95** | **67.35** | -3.17 |
 
 - Recovers **53.1%** of the entire MXFP4-to-BF16 accuracy gap (**+3.58 points** mean; up to **+7.72 points** on `SmolLM2-1.7B`) using only **29.3%** of BF16's bitwidth.
 
