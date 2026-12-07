@@ -28,8 +28,8 @@ Implemented end-to-end from SystemVerilog RTL to GDSII via **OpenROAD/ORFS** wit
 | **Active Area ($\mu\text{m}^2$)** | 286,093 | 334,189 (+16.8%) | 22,774 | 26,517 (+16.4%) |
 | **Gate Equivalents (kGE)** | 358.51 | 418.78 (+60.27) | 260.34 | 303.12 (+42.78) |
 | **Standard Cell Count** | 175,295 | 202,773 (+15.7%) | 204,353 | 235,789 (+15.4%) |
-| **Nominal $F_{\max}$ (TT)** | 35.38 MHz | 34.70 MHz ($-1.92\%$) | 59.77 MHz | **59.93 MHz (+0.27%)** |
-| **Worst / Fast $F_{\max}$ (SS / FF)** | -- | -- | 39.37 / 83.20 MHz | **39.33 / 83.49 MHz** |
+| **Nominal Fmax (TT)** | 35.38 MHz | 34.70 MHz -1.92% | 59.77 MHz | **59.93 MHz (+0.27%)** |
+| **Worst / Fast Fmax(SS / FF)** | -- | -- | 39.37 / 83.20 MHz | **39.33 / 83.49 MHz** |
 | **Post-Route Hold Slack (TT / SS / FF)** | -- | -- | Positive | **+51.1 / +75.3 / +34.6 ps** |
 | **VCD Dynamic Power (MX8 / FL)** | -- | 26.65 / 30.39 mW | -- | **3.47 / 3.47 mW** (3.50 mW total) |
 | **DRC / Antenna / IR Drop** | 0 / 0 / OK | **0 / 0 / 0.02%** | 0 / 0 / 0.21 mV | **0 / 0 / 0.20 mV** |
