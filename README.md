@@ -34,8 +34,8 @@ Implemented end-to-end from SystemVerilog RTL to GDSII via **OpenROAD/ORFS** wit
 | **VCD Dynamic Power (MX8 / FL)** | -- | 26.65 / 30.39 mW | -- | **3.47 / 3.47 mW** (3.50 mW total) |
 | **DRC / Antenna / IR Drop** | 0 / 0 / OK | **0 / 0 / 0.02%** | 0 / 0 / 0.21 mV | **0 / 0 / 0.20 mV** |
 
-- **12.60$\times$** active silicon area shrink from 45 nm to 7 nm with virtually invariant SAU overhead (+16.8% vs. +16.4%).
-- **7.68$\times$** nominal dynamic power reduction at 7 nm TT under 12 ns clock-aligned Verilator VCD traces (0 `STA-1452` warnings).
+- **12.60 times** active silicon area shrink from 45 nm to 7 nm with virtually invariant SAU overhead (+16.8% vs. +16.4%).
+- **7.68 times** nominal dynamic power reduction at 7 nm TT under 12 ns clock-aligned Verilator VCD traces (0 `STA-1452` warnings).
 
 ### RTL Runtime & SAU Efficiency
 
