@@ -44,7 +44,7 @@ Verified via bit-exact Verilator 5.032 simulations (0 byte mismatches vs. golden
 - **Scale-Cache Efficiency:** **100.0% hit rate** across 3,454 lookups, **0 demand misses**, **0.0% `fill_busy` stalls**, and **99.08%–100.0%** fill utilization.
 - **Dynamic Instruction Reduction:** **13.1%–19.5%** fewer retired RISC-V instructions across `gemm_large` and three held-out matrix shapes (`32x384x48`, `96x192x24`, `128x128x16`).
 - **$F_{\max}$-Adjusted Net Wall-Clock Speedup (vs. SAU-Free Baseline):**
-  - `gemm_large` (t=3.9): **1.045 times ** (45 nm) / **1.068 times** (7 nm TT), and **1.201 times** vs. uniform `MXFP8`.
+  - `gemm_large` (t=3.9): 1.045 times (45 nm) / **1.068 times** (7 nm TT), and **1.201 times** vs. uniform `MXFP8`.
   - Transformer Layer: **1.150 times** (45 nm) / **1.176 times** (7 nm TT).
   - CNN Layer: **1.151 times** (45 nm) / **1.177times** (7 nm TT).
 
