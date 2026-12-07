@@ -1,0 +1,35 @@
+﻿# Ignore everything by default
+*
+
+# Allow Git to scan subdirectories
+!*/
+
+# Block generated build, layout, and temporary output folders
+asap7_orfs/work/
+asap7_orfs/out_results/
+asap7_orfs/out_logs/
+asap7_orfs/out_reports/
+orfs_run/logs/
+rtl/build/
+_tmp_multimodel_runs/
+__pycache__/
+
+# Allow only code, hardware scripts, and README files
+!.gitignore
+!README.md
+!*.py
+!*.sv
+!*.svh
+!*.v
+!*.cpp
+!*.h
+!*.c
+!*.s
+!*.sh
+!*.tcl
+!*.mk
+!*.sdc
+!*.xdc
+!Makefile
+!Dockerfile
+!pyproject.toml

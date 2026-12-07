@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scalerv"
+version = "1.0.0"
+description = "SCALE-RV: a scale-aware RISC-V vector architecture for adaptive microscaling (MX) AI inference"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+scalerv = "scalerv.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["scalerv*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
