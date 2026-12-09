@@ -1,0 +1,17 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+Annotated 1556 pin activities.
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           1.645527e-03 2.319176e-06 3.842900e-06 1.651689e-03  47.2%
+Combinational        7.686207e-06 8.899546e-06 2.809950e-05 4.468525e-05   1.3%
+Clock                1.141809e-03 6.624886e-04 1.968429e-06 1.806266e-03  51.6%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                2.795052e-03 6.737072e-04 3.390712e-05 3.502666e-03 100.0%
+                            79.8%        19.2%         1.0%

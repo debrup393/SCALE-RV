@@ -1,0 +1,172 @@
+{
+  "primary_corner": "TT",
+  "physical_base": {
+    "area_um2": 22774.2,
+    "kge": 260.34,
+    "std_cells": 204353,
+    "drc": 0,
+    "antenna": 0
+  },
+  "physical_v2": {
+    "area_um2": 26516.8,
+    "kge": 303.12,
+    "std_cells": 235789,
+    "drc": 0,
+    "antenna": 0
+  },
+  "area_delta_pct": 16.43,
+  "cell_delta_pct": 15.38,
+  "multicorner_sta": {
+    "TT": {
+      "baseline": {
+        "setup_slack_ps": -4731.95,
+        "hold_slack_ps": 51.37,
+        "tmin_ps": 16731.95,
+        "fmax_mhz": 59.77
+      },
+      "v2": {
+        "setup_slack_ps": -4687.07,
+        "hold_slack_ps": 51.1,
+        "tmin_ps": 16687.07,
+        "fmax_mhz": 59.93
+      },
+      "fmax_ratio": 1.0027
+    },
+    "SS": {
+      "baseline": {
+        "setup_slack_ps": -13400.32,
+        "hold_slack_ps": 75.63,
+        "tmin_ps": 25400.32,
+        "fmax_mhz": 39.37
+      },
+      "v2": {
+        "setup_slack_ps": -13427.07,
+        "hold_slack_ps": 75.25,
+        "tmin_ps": 25427.07,
+        "fmax_mhz": 39.33
+      },
+      "fmax_ratio": 0.999
+    },
+    "FF": {
+      "baseline": {
+        "setup_slack_ps": -19.9,
+        "hold_slack_ps": 34.8,
+        "tmin_ps": 12019.9,
+        "fmax_mhz": 83.2
+      },
+      "v2": {
+        "setup_slack_ps": 22.19,
+        "hold_slack_ps": 34.57,
+        "tmin_ps": 11977.81,
+        "fmax_mhz": 83.49
+      },
+      "fmax_ratio": 1.0035
+    }
+  },
+  "vcd_power_12ns_flat": {
+    "TT": {
+      "mxfp8_k32": {
+        "annotated_pins": 1556,
+        "sta_1452_warnings": 0,
+        "sta_2402_warnings": 1,
+        "internal_mw": 2.7946,
+        "switching_mw": 0.6732,
+        "dynamic_mw": 3.4678,
+        "leakage_mw": 0.0339,
+        "total_mw": 3.5017
+      },
+      "full_lane_t39": {
+        "annotated_pins": 1556,
+        "sta_1452_warnings": 0,
+        "sta_2402_warnings": 1,
+        "internal_mw": 2.7951,
+        "switching_mw": 0.6737,
+        "dynamic_mw": 3.4688,
+        "leakage_mw": 0.0339,
+        "total_mw": 3.5027
+      },
+      "dynamic_delta_pct": 0.03
+    },
+    "FF": {
+      "mxfp8_k32": {
+        "annotated_pins": 1556,
+        "sta_1452_warnings": 0,
+        "sta_2402_warnings": 1,
+        "internal_mw": 3.6087,
+        "switching_mw": 0.8724,
+        "dynamic_mw": 4.481,
+        "leakage_mw": 0.0226,
+        "total_mw": 4.5037
+      },
+      "full_lane_t39": {
+        "annotated_pins": 1556,
+        "sta_1452_warnings": 0,
+        "sta_2402_warnings": 1,
+        "internal_mw": 3.6093,
+        "switching_mw": 0.8731,
+        "dynamic_mw": 4.4823,
+        "leakage_mw": 0.0226,
+        "total_mw": 4.505
+      },
+      "dynamic_delta_pct": 0.03
+    }
+  },
+  "net_speedups_primary_corner": [
+    {
+      "workload": "gemm_large (t=3.9)",
+      "cycle_speedup": 1.0655,
+      "net_45nm": 1.045,
+      "net_7nm": 1.0684,
+      "vs_mxfp8": "1.201x"
+    },
+    {
+      "workload": "heldout_32x384x48",
+      "cycle_speedup": 1.0557,
+      "net_45nm": 1.0354,
+      "net_7nm": 1.0585,
+      "vs_mxfp8": "1.212x"
+    },
+    {
+      "workload": "heldout_96x192x24",
+      "cycle_speedup": 1.04,
+      "net_45nm": 1.02,
+      "net_7nm": 1.0428,
+      "vs_mxfp8": "1.142x"
+    },
+    {
+      "workload": "heldout_128x128x16",
+      "cycle_speedup": 1.0218,
+      "net_45nm": 1.0021,
+      "net_7nm": 1.0245,
+      "vs_mxfp8": "1.073x"
+    },
+    {
+      "workload": "Transformer Layer",
+      "cycle_speedup": 1.1727,
+      "net_45nm": 1.1501,
+      "net_7nm": 1.1758,
+      "vs_mxfp8": "--"
+    },
+    {
+      "workload": "CNN Layer",
+      "cycle_speedup": 1.1735,
+      "net_45nm": 1.1509,
+      "net_7nm": 1.1767,
+      "vs_mxfp8": "--"
+    },
+    {
+      "workload": "MLP Layer",
+      "cycle_speedup": 1.0728,
+      "net_45nm": 1.0522,
+      "net_7nm": 1.0757,
+      "vs_mxfp8": "--"
+    },
+    {
+      "workload": "Full-Lane 64x256x64",
+      "cycle_speedup": 1.1172,
+      "net_45nm": 1.0957,
+      "net_7nm": 1.1202,
+      "vs_mxfp8": "1.206x"
+    }
+  ]
+}

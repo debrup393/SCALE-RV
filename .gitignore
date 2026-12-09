@@ -33,3 +33,10 @@ __pycache__/
 !Makefile
 !Dockerfile
 !pyproject.toml
+
+# ASAP7 7nm multi-corner STA and 12ns VCD power sign-off results
+!asap7_7nm_multicorner_results.json
+!asap7_orfs/
+!asap7_orfs/signoff_audit/
+!asap7_orfs/signoff_audit/*.rpt
+asap7_orfs/signoff_audit/*.vcd
