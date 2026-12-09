@@ -344,6 +344,7 @@ def gen_large():
 # operands and block-format maps follow fl_large (normal operands from SEED, maps from SEED + 1).
 HELDOUT_SHAPES = {(32, 384, 48): 21, (128, 128, 16): 31, (96, 192, 24): 41}
 HELDOUT_T = 4.2
+HELDOUT_TS = (4.2, 3.9)
 
 
 def fl_heldout(M, K, N, t_mx8=HELDOUT_T):
@@ -368,7 +369,8 @@ def _heldout_tests():
         tests[f"{tag}_baseline_mxfp8"] = (lambda M=M, K=K, N=N, s=seed, n=f"{tag}_baseline_mxfp8":
                                           gemm_test(n, M, K, N, Precision("mxfp8", 32), mode="baseline",
                                                     seed=s + 1))
-        tests[f"{tag}_full_lane_t{str(HELDOUT_T).replace('.', '')}"] = (lambda M=M, K=K, N=N: fl_heldout(M, K, N))
+        for t in HELDOUT_TS:
+            tests[f"{tag}_full_lane_t{str(t).replace('.', '')}"] = (lambda M=M, K=K, N=N, t=t: fl_heldout(M, K, N, t_mx8=t))
     return tests
 
 
