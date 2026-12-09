@@ -142,4 +142,7 @@ Please refer to the repository license file or contact the corresponding author 
 *[Vector PDF version](fig_pareto_6models.pdf)* — Shows the 6-model bitwidth-versus-accuracy Pareto curve and per-model zero-shot accuracy gains of `SCALE-RV` ($t = 3.9$) over uniform `MXFP4` and weight-only `Fair Baseline` across all six LLMs.
 
 ![45 nm Physical Layout Comparison](fig_layout_comparison.png)  
-*[Vector PDF version](fig_layout_comparison.pdf)* — Compares post-route physical layouts between the SAU-free baseline and full `SCALE-RV` core on Nangate 45 nm, alongside the [7 nm ASAP7 layout comparison PDF](scalerv_7nm_side_by_side_compressed.pdf).
+*[Vector PDF version](fig_layout_comparison.pdf)* — Compares post-route physical layouts between the SAU-free baseline and full `SCALE-RV` core on Nangate 45 nm (`334,189 um^2` vs. `286,093 um^2`, `34.70 MHz`, `0` DRC).
+
+![7 nm ASAP7 Side-by-Side Layout Comparison](scalerv_7nm_side_by_side.png)  
+*[Compressed PDF version](scalerv_7nm_side_by_side_compressed.pdf)* — Compares post-route physical layouts on ASAP7 7 nm RVT FinFET (`26,517 um^2` active area / `303.12 kGE` for `scalerv_v2` vs. `22,774 um^2` / `260.34 kGE` for `scalerv_baseline`, `+16.43%` area, `0` DRC/antenna violations, `59.93 MHz` TT `F_max`, and `3.50 mW` total 12 ns VCD power).
