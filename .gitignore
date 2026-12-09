@@ -40,3 +40,14 @@ __pycache__/
 !asap7_orfs/signoff_audit/
 !asap7_orfs/signoff_audit/*.rpt
 asap7_orfs/signoff_audit/*.vcd
+
+# Consolidated Table S9 JSON and publication PDF artifacts
+!generate_scalerv_figures.py
+!multimodel_5llm_results.json
+!sau_vcd_runtime_metrics.json
+!fig_arch_part1_quant_isa.pdf
+!fig_arch_part2_core_sau.pdf
+!fig_arch_part3_signoff_eval.pdf
+!fig_layout_comparison.pdf
+!scalerv_7nm_side_by_side_compressed.pdf
+!fig_pareto_6models.pdf
