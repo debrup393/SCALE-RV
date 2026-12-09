@@ -94,15 +94,6 @@ cd SCALE-RV
 
 ---
 
-## License
-
-Please refer to the repository license file or contact the corresponding author (`debrups393@gmail.com`) regarding academic and research use.
-
-## Authors & Contributors
-
-* **Debrup Sengupta** ([@debrup393](https://github.com/debrup393))
-* **Iswar Patra** ([@Ishwarpatra](https://github.com/Ishwarpatra))
-* **Shridipa Dhar** ([@Shridipa](https://github.com/Shridipa))
 ## Architecture & Evaluation Figures
 
 ### 1. Block-Granular Quantization & Custom RISC-V ISA (`fig_arch_part1_quant_isa`)
@@ -146,3 +137,14 @@ Please refer to the repository license file or contact the corresponding author 
 
 ![7 nm ASAP7 Side-by-Side Layout Comparison](scalerv_7nm_side_by_side.png)  
 *[Compressed PDF version](scalerv_7nm_side_by_side_compressed.pdf)* — Compares post-route physical layouts on ASAP7 7 nm RVT FinFET (`26,517 um^2` active area / `303.12 kGE` for `scalerv_v2` vs. `22,774 um^2` / `260.34 kGE` for `scalerv_baseline`, `+16.43%` area, `0` DRC/antenna violations, `59.93 MHz` TT `F_max`, and `3.50 mW` total 12 ns VCD power).
+---
+
+## License
+
+This project is released under the **MIT License**. Please refer to the repository license file or contact the corresponding author (`debrups393@gmail.com`) regarding academic and research use.
+
+## Authors & Contributors
+
+- Debrup Sengupta ([@debrup393](https://github.com/debrup393))
+- Iswar Patra ([@Ishwarpatra](https://github.com/Ishwarpatra))
+- Shridipa Dhar ([@Shridipa](https://github.com/Shridipa))
