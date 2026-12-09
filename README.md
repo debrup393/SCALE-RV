@@ -101,7 +101,7 @@ cd SCALE-RV
 ![SCALE-RV Block-Granular Quantization and Custom RISC-V ISA](fig_arch_part1_quant_isa.png)  
 *[Vector PDF version](fig_arch_part1_quant_isa.pdf)*
 
-* **Crest-Factor Gating ($t = 3.9$):** Evaluates $\rho(\mathbf{b}_j) = \max_i |b_{j,i}| / \mathrm{RMS}(\mathbf{b}_j)$ over $k = 32$ contiguous `BF16` elements. Blocks with $\rho(\mathbf{b}_j) \le 3.9$ remain in `MXFP4` (`E2M1`, 4.25 effective bits/element with shared `E8M0` scale), while outlier-heavy blocks with $\rho(\mathbf{b}_j) > 3.9$ promote to `MXFP8` (`E4M3`, 8.25 effective bits/element), achieving $4.27$ weight bits and $5.12$ activation bits on average and cutting off-chip weight traffic by **48.3%** vs. uniform `MXFP8`.
+* **Crest-Factor Gating ($t = 3.9$):** Evaluates $\rho(\mathbf{b}_j) = \frac{\max_{1 \le i \le k} |b_{j,i}|}{\sqrt{\frac{1}{k}\sum_{i=1}^{k} b_{j,i}^2}}$ over $k = 32$ contiguous `BF16` elements. Blocks with $\rho(\mathbf{b}_j) \le 3.9$ remain in `MXFP4` (`E2M1`, 4.25 effective bits/element with shared `E8M0` scale), while outlier-heavy blocks with $\rho(\mathbf{b}_j) > 3.9$ promote to `MXFP8` (`E4M3`, 8.25 effective bits/element), achieving $4.27$ weight bits and $5.12$ activation bits on average and cutting off-chip weight traffic by **48.3%** vs. uniform `MXFP8`.
 * **Custom `custom-0` / `custom-1` Instructions:** Adds `sc.cfg` (configures stride registers $S_{\mathrm{A}}, S_{\mathrm{B}}$), `sc.inv.all` / `sc.inv.rng` (full scale-cache flush or address-range invalidation $[a_{\mathrm{lo}}, a_{\mathrm{hi}}]$), and `vmxdotp.dyn` (mixed `MX4`/`MX8` dot-product accumulate).
 
 ---
