@@ -103,3 +103,43 @@ Please refer to the repository license file or contact the corresponding author 
 * **Debrup Sengupta** ([@debrup393](https://github.com/debrup393))
 * **Iswar Patra** ([@Ishwarpatra](https://github.com/Ishwarpatra))
 * **Shridipa Dhar** ([@Shridipa](https://github.com/Shridipa))
+## Architecture & Evaluation Figures
+
+### 1. Block-Granular Quantization & Custom RISC-V ISA (`fig_arch_part1_quant_isa`)
+
+![SCALE-RV Block-Granular Quantization and Custom RISC-V ISA](fig_arch_part1_quant_isa.png)  
+*[Vector PDF version](fig_arch_part1_quant_isa.pdf)*
+
+* **Crest-Factor Gating ($t = 3.9$):** Evaluates $\rho(\mathbf{b}_j) = \max_i |b_{j,i}| / \mathrm{RMS}(\mathbf{b}_j)$ over $k = 32$ contiguous `BF16` elements. Blocks with $\rho(\mathbf{b}_j) \le 3.9$ remain in `MXFP4` (`E2M1`, 4.25 effective bits/element with shared `E8M0` scale), while outlier-heavy blocks with $\rho(\mathbf{b}_j) > 3.9$ promote to `MXFP8` (`E4M3`, 8.25 effective bits/element), achieving $4.27$ weight bits and $5.12$ activation bits on average and cutting off-chip weight traffic by **48.3%** vs. uniform `MXFP8`.
+* **Custom `custom-0` / `custom-1` Instructions:** Adds `sc.cfg` (configures stride registers $S_{\mathrm{A}}, S_{\mathrm{B}}$), `sc.inv.all` / `sc.inv.rng` (full scale-cache flush or address-range invalidation $[a_{\mathrm{lo}}, a_{\mathrm{hi}}]$), and `vmxdotp.dyn` (mixed `MX4`/`MX8` dot-product accumulate).
+
+---
+
+### 2. Mixed-Precision Vector Core & Scale-Aware Unit (`fig_arch_part2_core_sau`)
+
+![SCALE-RV 32-Lane Vector Engine and Scale-Aware Unit](fig_arch_part2_core_sau.png)  
+*[Vector PDF version](fig_arch_part2_core_sau.pdf)*
+
+* **32-Lane Vector Datapath:** Reads operands from the Vector Register File (`v1` activations, `v2` weights, `v4` `FP32` accumulator), dynamically unpacks `E2M1` (4-bit) or `E4M3` (8-bit) lanes via the format selector $m_j$, runs 32 parallel dot-product multipliers and an adder tree, and shifts/accumulates into `FP32` using $2^{X_{\mathrm{A}} + X_{\mathrm{B}} - 254}$.
+* **Scale-Aware Unit (`u_sau`):** Pairs a stride prefetcher ($A_{\mathrm{pf}} = A_{\mathrm{obs}} + S_{\mathrm{A,B}}$) and range/full invalidation logic with a demand-prioritized fill arbiter feeding a dual-bank `E8M0` scale cache (`Bank 0` for $X_{\mathrm{A}}$, `Bank 1` for $X_{\mathrm{B}}$) and pinned broadcast handshake (`bc_valid` / `bc_release`) so scales stay resident without stalling MAC lanes.
+
+---
+
+### 3. Multi-Node ASIC Sign-Off, RTL VCD & 6-LLM Evaluation (`fig_arch_part3_signoff_eval`)
+
+![SCALE-RV ASIC Sign-Off, Verilator VCD, and Multi-LLM Evaluation Flow](fig_arch_part3_signoff_eval.png)  
+*[Vector PDF version](fig_arch_part3_signoff_eval.pdf)*
+
+* **Track 1 — OpenROAD ASIC Flow (45 nm & 7 nm):** Synthesizes, places, routes, and runs multi-corner STA on Nangate 45 nm (`334,189 um^2`, `34.70 MHz`, 0 DRC) and ASAP7 7 nm FinFET (`26,517 um^2`, `59.93 MHz` TT, `3.47 mW` dynamic power under 12 ns clock-aligned VCD), achieving **12.60x** area scaling, **1.73x** higher $F_{\max}$, and **7.68x** lower dynamic power.
+* **Track 2 — Verilator RTL & VCD Runtime:** Verifies bit-exact matrix and layer execution with a **100.0%** scale-cache hit rate (0 demand misses, 0.0% stalls), **-13.2% to -19.5%** dynamic instruction reduction, and $F_{\max}$-adjusted net wall-clock speedups of **1.045x--1.151x** (45 nm) and **1.068x--1.177x** (7 nm TT).
+* **Track 3 — Cross-Family LLM Evaluation:** Evaluates six open-weight LLMs across five families (`Qwen2.5-1.5B`, `Qwen3-1.7B-Base`, `SmolLM2-1.7B`, `Llama-3.2-1B`, `Gemma-3-1B`, `OLMo-2-1B`) at $t = 3.9$, cutting mean WikiText-2 perplexity from **20.25** (`MXFP4`) to **12.98** and lifting mean zero-shot accuracy by **+3.58 percentage points** (up to **+7.72** points on `SmolLM2-1.7B`).
+
+---
+
+### 4. Multi-LLM Pareto Frontier & Physical Layout Comparisons
+
+![Cross-Model Pareto Frontier](fig_pareto_6models.png)  
+*[Vector PDF version](fig_pareto_6models.pdf)* — Shows the 6-model bitwidth-versus-accuracy Pareto curve and per-model zero-shot accuracy gains of `SCALE-RV` ($t = 3.9$) over uniform `MXFP4` and weight-only `Fair Baseline` across all six LLMs.
+
+![45 nm Physical Layout Comparison](fig_layout_comparison.png)  
+*[Vector PDF version](fig_layout_comparison.pdf)* — Compares post-route physical layouts between the SAU-free baseline and full `SCALE-RV` core on Nangate 45 nm, alongside the [7 nm ASAP7 layout comparison PDF](scalerv_7nm_side_by_side_compressed.pdf).

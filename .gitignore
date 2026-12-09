@@ -58,3 +58,10 @@ asap7_orfs/signoff_audit/*.vcd
 !fig_arch_part3_signoff_eval.png
 !fig_pareto_6models.png
 !fig_layout_comparison.png
+
+# Inline README architecture and evaluation PNGs
+!fig_arch_part1_quant_isa.png
+!fig_arch_part2_core_sau.png
+!fig_arch_part3_signoff_eval.png
+!fig_pareto_6models.png
+!fig_layout_comparison.png
