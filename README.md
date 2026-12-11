@@ -151,3 +151,23 @@ This project is released under the **MIT License**. Please refer to the reposito
 - Shridipa Dhar ([@Shridipa](https://github.com/Shridipa))
 - Mainak Bandyopadhyay (Kalinga Institute of Industrial Technology)
 - Pushkar Kishore (Kalinga Institute of Industrial Technology)
+
+## Running the Full End-to-End Pipeline
+
+Use the steps below from the repository root (`SCALE-RV-audit-fixes`) to reproduce the complete `SCALE-RV` evaluation suite after the results sections.
+
+### 1. Environment Setup
+* Create and activate a Python 3.10 environment with `torch`, `numpy`, `matplotlib`, and `lm-eval` (`lm-evaluation-harness`) for model quantization and zero-shot benchmarks.
+* Install **Verilator** (5.032) for bit-exact RTL simulation and **OpenROAD / ORFS** (with **OpenSTA**) if re-running Nangate 45 nm or ASAP7 7 nm synthesis, place-and-route, and gate-level power analysis.
+
+### 2. Full-Layer Ablations, Predictor Check, and Roofline Scaling
+* Run the workload ablation and energy-sensitivity export (`export_ablation.py` / `build_ablation_and_power.sh`) to generate `rtl/build/pnr_reports/ablation_by_workload.json`, `energy_sensitivity.json`, and `rtl/build/synth_reports/table_ablation.tex`.
+* Run `scripts/predictor_ablation.py` to compare `SCALE_CACHE=1` + `SHARED_FETCH=1` (`PREDICTOR=0` default) against `no-cache`, `no-pred`, and `all-off` across the `TinyTransformer`, `TinyCNN`, `MLP`, and `64x256x64` GEMM workloads.
+* Run `analyze_roofline_scaling.py` and `regenerate_fig6_roofline_lmhead.py` to generate the multi-core decode roofline projections (`fig_roofline_scaling.pdf` / `.png`) across 1–64 cores for Edge LPDDR5 (`59.93 MHz`) and Server HBM3 (`1.0 GHz`), including unquantized `BF16` `lm_head` traffic and the `6.93%` measured RTL duty-cycle curve.
+
+### 3. Bit-Exact Verilator RTL & Real LLM Operand Verification
+* Run `run_real_llm_rtl_verification.py` and `run_apples_to_apples_rtl.py` to compile `scalerv_core.sv`, `vmxdotp_unit.sv`, and `control_unit.sv` in Verilator, verify 0-bit-error golden match on `Qwen2.5-1.5B` tiles and GEMM benchmarks, and collect cycle/instruction/VCD counters.
+* Run `fix_fig3_box_alignment.py` and `generate_scalerv_figures.py` to regenerate architecture and sign-off figures (`fig_arch_part1_quant_isa.*`, `fig_arch_part2_core_sau.*`, `fig_arch_part3_signoff_eval.*`).
+
+### 4. Six-LLM Quantization and Zero-Shot Evaluation
+* Run `run_multimodel_sota_pareto.py`, `eval_mxfp6_nvfp4_and_sweep.py`, and `make_llm_eval_tables.py` to evaluate the 1B–1.7B model suite (`Qwen2.5-1.5B`, `Qwen3-1.7B-Base`, `SmolLM2-1.7B`, `Llama-3.2-1B`, `Gemma-3-1B`, `OLMo-2-1B`) at crest-factor threshold `t = 3.9` on WikiText-2 perplexity, PIQA, ARC-Easy, WinoGrande, and ARC-Challenge, and compile the summary tables (`multimodel_5llm_results.json`, `multimodel_extended_baselines.json`, `deepreview_llm_results.json`).
