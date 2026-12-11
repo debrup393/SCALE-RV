@@ -1,6 +1,7 @@
 ﻿# SCALE-RV: A Scale-Aware RISC-V Vector Architecture for Outlier-Resilient Mixed-Precision Microscaling LLM Inference
 
 **Authors:** Debrup Sengupta\*, Iswar Patra, Shridipa Dhar,  Mainak Bandyopadhyay and Pushkar Kishore
+
 **Affiliation:** Kalinga Institute of Industrial Technology (KIIT), Bhubaneswar, Odisha, India  
 **Contact:** `debrups393@gmail.com`
 
