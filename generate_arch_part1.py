@@ -241,7 +241,7 @@ def build_part1_quant_isa():
 
     ax.text(
         13.39, 3.06,
-        r"$B_W = 4.27,\; B_A = 5.12$ (−48.3% W)",
+        r"$B_W = 4.27,\; B_A = 5.12$ (−47.9% W)",
         ha="center", va="center", fontsize=9.8, fontweight="bold", color="#1E3A8A", zorder=4
     )
 

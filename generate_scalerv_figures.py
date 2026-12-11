@@ -153,7 +153,7 @@ def make_fig1():
     ax.text(0.42, 5.52, "Software Block-Granular Quantization Pipeline",
             fontsize=9.2, style="italic", color=C["muted"], va="center", ha="left")
     ax.text(12.78, 5.52,
-            r"Effective width: $B_{\mathrm{W}}=4.27\,\mathrm{b},\ B_{\mathrm{A}}=5.12\,\mathrm{b}$  ($-48.3\%$ W traffic vs. MXFP8)",
+            r"Effective width: $B_{\mathrm{W}}=4.30\,\mathrm{b},\ B_{\mathrm{A}}=5.15\,\mathrm{b}$  ($-48.3\%$ W traffic vs. MXFP8)",
             fontsize=8.6, color=C["ink"], va="center", ha="right")
 
     # --- Col 1: Input BF16 Block ---
@@ -328,7 +328,7 @@ def make_fig2():
             color=C["ink"], ha="left", va="center")
     ax.text(0.48, 4.95, "vmxdotp.dyn", fontsize=8.4, family="monospace",
             weight="bold", color=C["cobalt_edge"], ha="left", va="center")
-    ax.text(1.98, 4.95, r"$(m_j)$", fontsize=8.5,
+    ax.text(1.98, 4.95, r"$(m_A, m_B)$", fontsize=8.5,
             color=C["cobalt_edge"], ha="left", va="center")
 
     draw_box(ax, 0.28, 0.72, 2.38, 2.52, fc="white", ec=C["cobalt_edge"], lw=1.2)
@@ -344,7 +344,7 @@ def make_fig2():
     # Decode <-> LSU bidirectional link
     draw_ortho_arrow(ax, [(1.47, 3.24), (1.47, 4.55)], color=C["ink"],
                      lw=1.1, arrow_start=True, arrow_end=True)
-    ax.text(1.58, 3.90, r"$m_j$ / req", fontsize=8.2, color=C["ink"],
+    ax.text(1.58, 3.90, r"$(m_A, m_B)$ / req", fontsize=8.2, color=C["ink"],
             ha="left", va="center")
 
     # --- TOP-RIGHT: Mixed-Precision Vector Engine (32 Lanes) ---
@@ -384,7 +384,7 @@ def make_fig2():
     draw_ortho_arrow(ax, [(6.88, 5.80), (7.26, 5.80)], color=C["teal_edge"], lw=0.95)
     draw_ortho_arrow(ax, [(6.88, 4.98), (7.26, 4.98)], color=C["amber_edge"], lw=0.95)
     draw_ortho_arrow(ax, [(7.52, 6.24), (7.52, 5.93)], color=C["cobalt_edge"], lw=0.95)
-    ax.text(7.64, 6.18, r"$m_j$", fontsize=8.4, weight="bold",
+    ax.text(7.64, 6.18, r"$(m_A, m_B)$", fontsize=8.4, weight="bold",
             color=C["cobalt_edge"], ha="left", va="center", zorder=5)
 
     draw_ortho_arrow(ax, [(5.50, 5.80), (6.02, 5.80)], color=C["teal_edge"], lw=1.05)
@@ -654,7 +654,7 @@ def make_fig3():
     ax.plot([7.78, 9.98], [5.46, 5.46], color=C["rule"], lw=0.75)
     ax.text(8.88, 5.14, r"$26,517\ \mu\mathrm{m}^2$ (+16.4%)", fontsize=8.5,
             color=C["ink"], ha="center", va="center")
-    ax.text(8.88, 4.76, r"$59.93\ \mathrm{MHz}$ (TT)  |  3.47 mW", fontsize=8.4,
+    ax.text(8.88, 4.76, r"$59.93\ \mathrm{MHz}$ (TT)  |  2.95/3.04 mW (TT)", fontsize=8.4,
             color=C["muted"], ha="center", va="center")
 
     draw_ortho_arrow(ax, [(10.12, 5.20), (10.44, 5.20)], color=C["cobalt_edge"], lw=1.15)
@@ -668,7 +668,7 @@ def make_fig3():
             color=C["ink"], ha="center", va="center")
     ax.text(11.30, 4.94, r"$\mathbf{1.73\times}$ $F_{\max}$", fontsize=8.4,
             color=C["ink"], ha="center", va="center")
-    ax.text(11.30, 4.64, r"$\mathbf{7.68\times}$ Power", fontsize=8.4,
+    ax.text(11.30, 4.64, r"$\mathbf{6.57\text{–}7.28\times}$ Power", fontsize=8.4,
             color=C["ink"], ha="center", va="center")
 
     # ================= LANE 2: RTL Simulation & Power (y=2.26..3.64) =================
@@ -707,9 +707,9 @@ def make_fig3():
     ax.text(10.20, 3.36, r"Net Wall-Clock Speedup ($F_{\max}$-Adj.)", fontsize=9.1,
             weight="bold", color=C["ink"], ha="center", va="center")
     ax.plot([8.38, 12.02], [3.16, 3.16], color=C["rule"], lw=0.75)
-    ax.text(10.20, 2.86, r"45 nm: $1.045\times$ (GEMM)  /  $1.150\times$ (Transf.)",
+    ax.text(10.20, 2.86, r"45 nm: $1.045\times$ (RTL GEMM)  /  $1.150\times$ (Arch. Transf.)",
             fontsize=8.5, color=C["ink"], ha="center", va="center")
-    ax.text(10.20, 2.52, r"7 nm TT: $1.068\times$ (GEMM)  /  $1.176\times$ (Transf.)",
+    ax.text(10.20, 2.52, r"7 nm TT: $1.068\times$ (RTL GEMM)  /  $1.176\times$ (Arch. Transf.)",
             fontsize=8.5, color=C["ink"], ha="center", va="center")
 
     # Cross-Lane Feedback Arrows (Lane 1 <-> Lane 2)
@@ -738,7 +738,7 @@ def make_fig3():
     ax.plot([1.98, 4.10], [1.20, 1.20], color=C["rule"], lw=0.75)
     ax.text(3.04, 0.88, "6 LLMs (5 Families)", fontsize=8.5,
             color=C["ink"], ha="center", va="center")
-    ax.text(3.04, 0.54, "WT2 & 3-Task 0-Shot", fontsize=8.5,
+    ax.text(3.04, 0.54, "WT2, 3-Task & ARC-C", fontsize=8.5,
             color=C["muted"], ha="center", va="center")
 
     draw_ortho_arrow(ax, [(4.24, 0.97), (4.62, 0.97)], color=C["amber_edge"], lw=1.15)
@@ -748,7 +748,7 @@ def make_fig3():
     ax.text(6.23, 1.40, "Effective Bitwidth", fontsize=9.2, weight="bold",
             color=C["amber_edge"], ha="center", va="center")
     ax.plot([4.78, 7.68], [1.20, 1.20], color=C["amber_edge"], lw=0.65, alpha=0.45)
-    ax.text(6.23, 0.88, r"$B_{\mathrm{W}} = 4.27\,\mathrm{b},\ B_{\mathrm{A}} = 5.12\,\mathrm{b}$",
+    ax.text(6.23, 0.88, r"$B_{\mathrm{W}} = 4.30\,\mathrm{b},\ B_{\mathrm{A}} = 5.15\,\mathrm{b}$",
             fontsize=8.8, weight="bold", color=C["ink"], ha="center", va="center")
     ax.text(6.23, 0.54, r"$-48.3\%$ Weight Traffic vs. MXFP8", fontsize=8.3,
             color=C["muted"], ha="center", va="center")

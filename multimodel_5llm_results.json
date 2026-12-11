@@ -156,7 +156,6 @@
       "elapsed_sec": 1643.9
     }
   },
-  "google/gemma-3-1b-pt": {},
   "HuggingFaceTB/SmolLM2-1.7B": {
     "bf16": {
       "model": "HuggingFaceTB/SmolLM2-1.7B",

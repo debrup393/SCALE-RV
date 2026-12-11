@@ -236,7 +236,7 @@ def main():
     draw_box(ax, 0.64, 4.34, 4.88, 0.62, facecolor="#EFF6FF", edgecolor="#93C5FD", linewidth=1.0, rounding=0.06, zorder=4)
     ax.text(
         3.08, 4.65,
-        r"Mean $B_W = 4.27$, $B_A = 5.12$ bits  (−48.3% W-traffic vs. MXFP8)" + "\n" +
+        r"Mean $B_W = 4.27$, $B_A = 5.12$ bits  (−47.9% W-traffic vs. MXFP8)" + "\n" +
         r"Data: Packed MX4/MX8 + $m_j$   |   Meta: Shared E8M0 ($X_A, X_B$)",
         ha="center", va="center", fontsize=8.9, color="#1E293B", linespacing=1.32, zorder=5
     )
@@ -295,7 +295,7 @@ def main():
 
     # Horizontal Decode <-> LSU control bus
     draw_arrow(ax, (12.46, 9.86), (13.18, 9.86), color="#334155", lw=1.7, style="<|-|>")
-    ax.text(12.82, 10.02, r"Ops/$m_j$", ha="center", va="bottom", fontsize=8.6, fontweight="bold", color="#334155")
+    ax.text(12.82, 10.02, r"Ops/($m_A,m_B$)", ha="center", va="bottom", fontsize=8.6, fontweight="bold", color="#334155")
 
     # Clean crossing-free vertical routing buses between Top Row and Hardware Engines
     # 1. Decode -> SAU (Config & Flush)
@@ -308,7 +308,7 @@ def main():
 
     # 3. LSU -> Vector Engine (Packed MX4/MX8 Data) — directly vertical!
     draw_arrow(ax, (17.10, 9.38), (17.10, 8.78), color="#047857", lw=1.9)
-    ax.text(17.24, 9.08, r"Packed MX4/MX8 & $m_j$ (vle8.v)", ha="left", va="center", fontsize=9.0, fontweight="bold", color="#047857")
+    ax.text(17.24, 9.08, r"Packed MX4/MX8 & ($m_A,m_B$) (vle8.v)", ha="left", va="center", fontsize=9.0, fontweight="bold", color="#047857")
 
     # ==========================================================================
     # SUB-CONTAINER 2-LEFT: SCALE-AWARE UNIT (SAU)
@@ -447,7 +447,7 @@ def main():
     ax.text(15.69, 6.23, "E2M1 (4b)", ha="center", va="center", fontsize=8.4, fontweight="bold", color="#065F46", zorder=5)
     # Center MUX
     draw_box(ax, 16.50, 6.02, 1.20, 0.42, facecolor="#065F46", edgecolor="#064E3B", linewidth=1.0, rounding=0.06, zorder=4)
-    ax.text(17.10, 6.23, r"MUX ($m_j$)", ha="center", va="center", fontsize=8.8, fontweight="bold", color="white", zorder=5)
+    ax.text(17.10, 6.23, r"MUX ($m_A,m_B$)", ha="center", va="center", fontsize=8.8, fontweight="bold", color="white", zorder=5)
     # Right 8-bit badge
     draw_box(ax, 17.92, 6.06, 1.18, 0.34, facecolor="#FFF7ED", edgecolor="#C2410C", linewidth=1.1, rounding=0.05, zorder=4)
     ax.text(18.51, 6.23, "E4M3 (8b)", ha="center", va="center", fontsize=8.4, fontweight="bold", color="#9A3412", zorder=5)
@@ -532,7 +532,7 @@ def main():
             [
                 r"Active Area: $26{,}517\;\mu\mathrm{m}^2$ (303.1 kGE, 12.6× shrink)",
                 r"$F_{\mathrm{max}}$: TT 59.93 | SS 39.33 | FF 83.49 MHz",
-                "TT Dyn: 3.47 mW (7.68× drop)  |  0 DRC / Ant.",
+                "TT Dyn: 4.06 / 4.17 mW (6.57×–7.28× drop)  |  0 DRC / Ant.",
             ],
         ),
         (
@@ -548,7 +548,7 @@ def main():
             "6-LLM Eval (5 Model Families)",
             "#B45309", "#FFFBEB",
             [
-                r"Bits: $B_W = 4.27$, $B_A = 5.12$ (−48.3% W-traffic)",
+                r"Bits: $B_W = 4.27$, $B_A = 5.12$ (−47.9% W-traffic)",
                 "WikiText-2 PPL: 20.25 → 12.98 (−7.27)",
                 "3-Task 0-Shot: +3.58% (up to +7.72%)",
             ],

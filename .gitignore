@@ -66,3 +66,4 @@ asap7_orfs/signoff_audit/*.vcd
 !fig_pareto_6models.png
 !fig_layout_comparison.png
 !scalerv_7nm_side_by_side.png
+backup_pre_deepreview_figs/

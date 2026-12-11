@@ -1,5 +1,5 @@
 // =============================================================================================
-// SCALE-RV RISC-V Vector Processor — v2 Synthesizable Core (Q1 Journal Architecture)
+// SCALE-RV RISC-V Vector Processor — v2 Synthesizable Core (SCALE-RV Architecture)
 //   * Parameterized MEM_BYTES (16 = 128-bit v2 bus, 1 = 8-bit v1 byte-serial)
 //   * Single-cycle pipelined scalar/issue path (FAST_FETCH=1)
 //   * Non-blocking 9-stage VMXDOTP overlapped with scalar + VLSU (NONBLOCK_DOTP=1)
